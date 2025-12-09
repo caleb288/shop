@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+<style>
+    :root{
+      --muted: #9aa0a6;
+    }
+
+    body { background:black; font-family: "Helvetica Neue", Arial, sans-serif; }
+
+    /* Carousel container spacing */
+    .product-carousel .container { max-width: 1150px; }
+
+    /* Layout of a slide */
+    .slide-row { align-items:center; min-height: 380px; position:relative; }
+
+    /* LEFT column text */
+    .slide-title {
+      font-size: clamp(34px, 6vw, 64px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 0;
+      color: white;
+    }
+    .slide-title .light { font-weight: 200; margin-left: 8px; }
+
+    .slide-sub {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      max-width: 420px;
+    }
+
+    .price-row { margin-top: 26px; display:flex; align-items:baseline; gap:14px; color: white;}
+    .price-old { color:#bfc6cb; text-decoration:line-through; font-size:18px; }
+    .price-new { color:var(--accent); font-size:36px; font-weight:700; color: white; }
+
+    /* RIGHT: product image styling (overlapping) */
+    .product-wrap { display:flex; justify-content:center; align-items:center; position:relative; }
+    .product-img {
+      max-width: 560px;
+      width:100%;
+      transform: rotate(-4deg) translateX(15px);
+      object-fit: contain;
+      position: relative;
+      z-index: 4;
+    }
+
+    .bg-shape {
+      position:absolute;
+      right: -6%;
+      top: 6%;
+      width: 70%;
+      height: 220px;
+      background: linear-gradient(90deg, rgba(230,230,230,0.6), rgba(255,255,255,0.2));
+      transform: skewX(-18deg);
+      z-index:2;
+      filter: blur(8px);
+      pointer-events:none;
+    }
+
+    /* Indicators as thin bars */
+    .carousel-indicators {
+      position: relative;
+      bottom: 8px;
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:18px;
+    }
+    .carousel-indicators button {
+      width:46px;
+      height:6px;
+      border-radius:6px;
+      background:#e6e6e6;
+      border: none;
+      opacity:1;
+    }
+    .carousel-indicators .active { background:var(--accent); }
+
+    /* Controls (optional small arrows) */
+    .carousel-control-prev, .carousel-control-next {
+      width:44px;
+      height:44px;
+      top: auto;
+      bottom: 18px;
+      transform: none;
+      opacity:0.95;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+      background: #fff;
+      border-radius: 10px;
+      border: none;
+    }
+    .carousel-control-prev { left: calc(50% - 120px); }
+    .carousel-control-next { left: calc(50% - 60px); }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-size: 18px 18px;
+      filter: invert(20%);
+    }
+
+    /* Make slide content responsive */
+    @media (max-width: 991px) {
+      .product-img { max-width:360px; transform: rotate(0deg) translateX(0); }
+      .bg-shape { display:none; }
+      .slide-row { min-height: 360px; }
+      .slide-sub { max-width: 100%; }
+    }
+    @media (max-width: 576px) {
+      .slide-row { flex-direction:column; gap:18px; padding: 20px 0; }
+      .product-wrap { order: -1; } /* show image above on very small screens */
+      .carousel-control-prev, .carousel-control-next { display:none; }
+    }
+  </style>
+  </head>
+<body>
+      <!--Navbar-->
+      <nav class="navbar sticky-top">
+        <p>D<span>RONIE</span></p>
+        <ul class="navlinks " id="navlinks">
+            <li><a href="#" class="active">Products</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Login</a></li>
+            <button class="btn-sub one">Order Now</button>
+             <h3 class="close" id="close">&times;</h3> 
+        </ul>
+         <button class="btn-sub">Order Now</button>
+    <div class="burger" id="burger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      </nav>
+
+
+      <!--Hero section-->
+  <div id="productCarousel" class="carousel slide product-carousel" data-bs-ride="carousel" data-bs-interval="3500">
+    <div class="container">
+      <div class="carousel-inner">
+
+        <!-- slide 1 -->
+        <div class="carousel-item active">
+          <div class="row slide-row">
+            <div class="col-lg-5">
+              <h1 class="slide-title">MAVIC <span class="light">AIR</span></h1>
+              <p class="slide-sub">
+                The ultraportable Mavic Air features high-end flight performance and functionality for limitless exploration.
+              </p>
+
+              <div class="price-row">
+                <div class="price-old">$1,399</div>
+                <div class="price-new">$999</div>
+              </div>
+            </div>
+
+            <div class="col-lg-7 product-wrap">
+              <div class="bg-shape" aria-hidden="true"></div>
+              <img src="./images/img_16-removebg-preview.png" class="product-img" alt="Drone product">
+            </div>
+          </div>
+        </div>
+
+        <!-- slide 2 -->
+        <div class="carousel-item">
+          <div class="row slide-row">
+            <div class="col-lg-5">
+              <h1 class="slide-title">MAVIC <span class="light">PRO</span></h1>
+              <p class="slide-sub">A professional-grade rig for photographers that require extended range and stability.</p>
+              <div class="price-row">
+                <div class="price-old">$1,899</div>
+                <div class="price-new">$1,399</div>
+              </div>
+            </div>
+            <div class="col-lg-7 product-wrap">
+              <div class="bg-shape" aria-hidden="true"></div>
+              <img src="./images/img_16-removebg-preview.png" class="product-img" alt="Drone product 2">
+            </div>
+          </div>
+        </div>
+
+        <!-- slide 3 -->
+        <div class="carousel-item">
+          <div class="row slide-row">
+            <div class="col-lg-5">
+              <h1 class="slide-title">MAVIC <span class="light">NANO</span></h1>
+              <p class="slide-sub">Tiny and portable — perfect for travel and quick aerial snapshots.</p>
+              <div class="price-row">
+                <div class="price-old">$599</div>
+                <div class="price-new">$449</div>
+              </div>
+            </div>
+            <div class="col-lg-7 product-wrap">
+              <div class="bg-shape" aria-hidden="true"></div>
+              <img src="./images/img_16-removebg-preview.png" class="product-img" alt="Drone product 3">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Indicators (thin bars) -->
+      <div class="d-flex justify-content-center mt-3">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <!-- Small arrow controls (optional) -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev" aria-label="Previous">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next" aria-label="Next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      </button>
+
+    </div>
+  </div>
+   
+     <script>
+    // Ensure carousel explicitly initialized with the options we want
+    (function(){
+      const el = document.querySelector('#productCarousel');
+      if (el) {
+        // interval in ms, pause on hover, wrap slides
+        new bootstrap.Carousel(el, { interval: 3500, ride: 'carousel', pause: 'hover', wrap: true });
+      }
+    })();
+  </script>
+      
+    <script src="java.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

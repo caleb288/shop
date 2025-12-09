@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Aethel Wardrobe</title>
+    <link rel="icon" href="">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+      <!-- Section Title css -->
+<style>
+   body{
+    font-family: 'Roboto', sans-serif;
+   }
+.featured-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-top: 3rem;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.15);
+    position: relative;
+    display: inline-block;
+}
+
+/* Accent underline */
+.featured-title::after {
+    content: "";
+    width: 80px;
+    height: 3px;
+    background: #e6a300;   /* gold accent */
+    display: block;
+    margin: 10px auto 0; /* This centers the underline itself */
+    border-radius: 5px;
+}
+</style>
+<!-- Brand Name css -->
+<style>
+.brand-modern {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 0.95;
+    margin: 0;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #000;
+    opacity: 0.95;
+}
+</style>
+<!-- Nav link hover effect css -->
+<style>
+  .nav-link:hover {
+    color: blue; /* Change to your desired hover color */
+    transition: color 0.3s ease;
+    text-decoration: underline;
+  }
+.navbar-nav .nav-link.active {
+    color: blue !important;
+    font-weight: 700; 
+}
+
+</style>
+<!--carousel css-->
+<style>
+  #carouselExampleCaptions {
+    height: 500px;
+  }
+  #carouselExampleCaptions .carousel-item img {
+    height: 500px;
+    object-fit: cover;
+  }
+</style>
+<!--card css-->
+<style>
+  .card img:hover {
+    object-fit: cover; /* keeps aspect ratio while filling the box */
+  display: block;
+  border-radius: 12px;
+  transition: transform 0.9s ease;
+}
+    /* Hover effect — lift the entire image container */
+    .card img:hover {
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.25);
+    }
+
+</style>
+  </head>
+    
+    <!-- Nav
+  <body>bar with scrolling feature -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary px-3 sticky-top shadow-lg">
+  <div class="container-fluid">
+        
+    <!-- LEFT: Logo -->
+
+    <a class="navbar-brand brand-modern" href="#" style="display: flex;">
+    <img src="./images/img_1.jpg" alt="Aethel Wardrobe logo" style="height: 70px; width: 70px; margin-right: 10px;border-radius: 50%;">
+      <p>Aethel <br> Wardrobe</p>
+    </a>
+
+    <!-- MOBILE TOGGLER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- NAV LINKS CENTERED + SEARCH RIGHT -->
+    <div class="collapse navbar-collapse" id="navbarScroll">
+
+      <!-- CENTER: NAVIGATION -->
+      <ul class="navbar-nav mx-auto my-2 my-lg-0 navbar-nav-scroll" style="letter-spacing: 1px; font-size: 1.1rem;">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Shop</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Categories
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Men's wear</a></li>
+            <li><a class="dropdown-item" href="#">Women's wear</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Accessories</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">About</a>
+        </li>
+      </ul>
+
+      <!-- RIGHT: SEARCH BAR -->
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit" style="letter-spacing: 1px; font-size: 1.2rem;">Search</button>
+      </form>
+
+    </div>
+  </div>
+</nav>
+
+<!--hero section-->
+   <div class="container-fluid px-5">
+    <div class="row align-items-center justify-content-center min-vh-30">
+      <div class="col-md-6 text-center text-md-start lazy-content hidden from-left mt-5">
+             <h1 class="fw-bold mb-3 mt-5 text-dark">Welcome to Aethel Wardrobe Your Online Store for Style and Comfort</h1>
+             <p class="mb-2 text-dark">Find your ideal fit! Shop our collection of everyday wear and stunning formal attire.</p>
+        <a href="#" class="btn btn-outline-primary mt-3 fw-bold">Shop Now</a>
+      </div>
+      <div class="col-md-6 text-center mt-5 lazy-content hidden from-right">
+        <img src="./images/img_1.jpg" alt="Fashion Model" class="img-fluid rounded shadow-lg" style="height: 430px; width: 500px;" />
+      </div>
+    </div>
+   </div>
+
+<!-- Featured Products Section -->
+<div class="container-fluid">
+                 <!-- Section Title -->
+                 <div class="text-center mt-5">
+                  <h1 class="featured-title">Featured Products</h1>
+                 </div>
+    
+    <div class="row  row-cols-1 row-cols-md-3 g-4 p-5">
+       <!-- Product Card 1 --> 
+        <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+            <div class="card" style="width: 18rem; border: none;">
+                <img src="./images/img_4.jpg" class="card-img-top rounded" alt="Image of a Casual Shirt">
+                <div class="card-body">
+                    <h5 class="card-title">Casual Shirt</h5>
+                    <p class="card-text">Comfortable and stylish casual shirt for everyday wear.</p>
+                    <p class="card-text fw-bold btn btn-outline-primary">$29.99</p> 
+                    <p class="btn btn-outline-primary">Add to Cart</p> 
+                </div>
+            </div> 
+        </div> 
+      <!-- Product Card 2 --> 
+        <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+            <div class="card" style="width: 18rem; border: none;">
+                <img src="./images/img_2.jpg" class="card-img-top rounded" alt="Image of a Cozy Sweater">
+                <div class="card-body">
+                    <h5 class="card-title">Cozy Sweater</h5>
+                    <p class="card-text">Soft, warm knit sweater, perfect for the weather.</p>
+                    <p class="card-text fw-bold btn btn-outline-primary ">$49.50</p> 
+                    <p class="btn btn-outline-primary">Add to Cart</p>
+                </div>
+            </div> 
+        </div> 
+      <!-- Product Card 3 --> 
+        <div class="col-12 col-sm-6 col-md-4  d-flex justify-content-center">
+            <div class="card" style="width: 18rem; border: none;">
+                <img src="./images/img_3.jpg" class="card-img-top rounded" alt="Image of Denim Jeans">
+                <div class="card-body">
+                    <h5 class="card-title">Slim Fit Jeans</h5>
+                    <p class="card-text">Durable and trendy denim jeans with a modern cut.</p>
+                    <p class="card-text fw-bold btn btn-outline-primary">$59.99</p> 
+                    <p class="btn btn-outline-primary">Add to Cart</p>
+                </div>
+            </div> 
+        </div>      
+    </div>
+</div>
+<!-- carousl section heading-->
+            <div class="text-center mt-1 mb-4">
+                   <p class="featured-title">Discover Our vast collection</p>
+                 </div>
+<!-- Carousel Section -->
+<div id="carouselExampleCaptions" class="carousel slide ">
+                
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner ">
+               
+    <!-- SLIDE 1 -->
+    <div class="carousel-item active">
+      <img src="images/img_8.jpg" class="d-block w-100" alt="Basketball Jersey">
+
+      <div class="carousel-caption">
+        <div style=" display: flex; flex-direction: column; align-items: center;justify-content: center;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.1);padding: 20px;border-radius: 10px;">
+          <h1 class="fw-bold" style="font-size: 49px;">Basketball Jersey</h1>
+          <p class="fw-bold" style="font-size: 20px;">
+            Lightweight, breathable, and built for performance.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="carousel-item">
+      <img src="images/img_9.jpg" class="d-block w-100" alt="Second Image">
+      <div class="carousel-caption">
+    <div style=" display: flex; flex-direction: column; align-items: center;justify-content: center;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.1);padding: 20px;border-radius: 10px;">
+            <h1 class="fw-bold" style="font-size: 49px;">Classic Hoodie</h1>
+         <p class="fw-bold" style="font-size: 20px;">
+              Soft, warm, and effortlessly stylish — perfect for everyday comfort 
+          </p>
+        </div>
+   </div>
+</div>
+    <!-- SLIDE 3-->
+    <div class="carousel-item">
+      <img src="images/img_11.jpg" class="d-block w-100" alt="Second Image">
+      <div class="carousel-caption">
+    <div style=" display: flex; flex-direction: column; align-items: center;justify-content: center;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.1);padding: 20px;border-radius: 10px;">
+ <h1 class="fw-bold" style="font-size: 49px;">Elegant Designer Singlet</h1>
+    <p class="fw-bold" style="font-size: 20px;">
+      Sleek, stylish, and crafted for a premium feel — perfect for casual outings.
+    </p>
+        </div>
+   </div>
+</div>
+
+    <!-- SLIDE 4 -->
+    <div class="carousel-item">
+      <img src="images/img_10.jpg" class="d-block w-100" alt="Third Image">
+       <div class="carousel-caption">
+       <div style=" display: flex; flex-direction: column; align-items: center;justify-content: center;width: 100%;height: 100%;background: rgba(0, 0, 0, 0.1);padding: 20px;border-radius: 10px;">
+          <h1 class="fw-bold" style="font-size: 49px;">Premium Designer Top</h1>
+            <p class="fw-bold" style="font-size: 20px;">
+           A refined blend of comfort and style for a standout look.
+       </p>
+     </div>
+  </div>
+</div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+
+</div>
+</div>
+
+<!-- New Arrival section -->
+<div class="container-fluid">
+                 <!-- Section Title -->
+                 <div class="text-center" style="margin-top: 3rem;">
+                  <h1 class="featured-title">New Arrival</h1>
+                 </div>
+    <div class="row  row-cols-1 row-cols-md-3 g-4 p-5">
+<!-- Product Card 1-->
+<div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+    <div class="card" style="width: 18rem; border: none;">
+        <img src="./images/img_5.jpg" class="card-img-top rounded" alt="Image of an Elegant Maxi Dress">
+        <div class="card-body">
+            <h5 class="card-title">The Long Summer Dress</h5>
+            <p class="card-text">Flowing silhouette perfect for evening events or a stylish day out.</p>
+            <p class="card-text fw-bold btn btn-outline-primary">$89.99</p> 
+            <p class="btn btn-outline-primary">Add to Cart</p> 
+        </div>
+    </div> 
+</div> 
+<!-- Product Card 2 -->
+<div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+    <div class="card" style="width: 18rem; border: none;">
+        <img src="./images/img_6.jpg" class="card-img-top rounded" alt="Image of a Quick-Dry T-Shirt">
+        <div class="card-body">
+            <h5 class="card-title">The Gym T-Shirt</h5>
+            <p class="card-text">Moisture-wicking material ideal for workouts and active days.</p>
+            <p class="card-text fw-bold btn btn-outline-primary ">$35.00</p> 
+            <p class="btn btn-outline-primary">Add to Cart</p>
+        </div>
+    </div> 
+</div> 
+<!-- Product Card 3 -->
+<div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+    <div class="card" style="width: 18rem; border: none;">
+        <img src="./images/img_7.jpg" class="card-img-top rounded" alt="Image of a Tailored Blazer">
+        <div class="card-body">
+            <h5 class="card-title">The Light Office Jacket</h5>
+            <p class="card-text">Sharp, lightweight blazer for sophisticated casual attire.</p>
+            <p class="card-text fw-bold btn btn-outline-primary">$120.00</p> 
+            <p class="btn btn-outline-primary">Add to Cart</p>
+        </div>
+    </div> 
+</div>
+    </div>
+</div>
+
+
+<div class="position-relative mx-auto" 
+     style="height: 380px; border-radius: 30px; overflow: hidden; padding: 0 0px;">
+
+  <img src="images/img_12.jpg" 
+       class="img-fluid w-100"
+       style="height: 470px; object-fit: cover; object-position: center;">
+
+  <!-- Text -->
+  <div class="position-absolute top-50 start-50 translate-middle text-center text-white px-3">
+    <h1 class="fw-bold">Black Graphic Hoodie</h1>
+    <p class="fw-bold">Bold design. Clean aesthetic. Made for everyday comfort.</p>
+    <a href="#" class="btn btn-outline-light">Shop Now</a>
+  </div>
+
+</div>
+
+<!-- 📦 Feature Section -->
+<div class="container my-5">
+  <div class="row text-center">
+
+    <!-- Free Shipping -->
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400" data-aos-duration="3000">
+      <div class="feature-box">
+        <i class="bi bi-truck fs-1 text-warning mb-3"></i>
+        <h5 class="fw-bold">Free Shipping</h5>
+        <p class="text-muted mb-0">Capped at $39 per order</p>
+      </div>
+    </div>
+
+    <!-- Secure Payments -->
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400" data-aos-duration="3000">
+      <div class="feature-box">
+        <i class="bi bi-shield-check fs-1 text-warning mb-3"></i>
+        <h5 class="fw-bold">Securely Payments</h5>
+        <p class="text-muted mb-0">Up to 12 months installments</p>
+      </div>
+    </div>
+
+    <!-- 14-Day Returns -->
+    <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400" data-aos-duration="3000">
+      <div class="feature-box">
+        <i class="bi bi-arrow-repeat fs-1 text-warning mb-3"></i>
+        <h5 class="fw-bold">14-Day Returns</h5>
+        <p class="text-muted mb-0">Shop with confidence</p>
+      </div>
+    </div>
+
+    <!-- Free Fabric Swatches -->
+    <div class="col-md-3 col-sm-6 g-4" data-aos="fade-up" data-aos-delay="400" data-aos-duration="3000">
+      <div class="feature-box">
+        <i class="bi bi-layers fs-1 text-warning mb-3"></i>
+        <h5 class="fw-bold">Free Fabric Swatches</h5>
+        <p class="text-muted mb-0">Delivered to your door</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
